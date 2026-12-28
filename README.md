@@ -74,7 +74,8 @@ smartpick_release/
 │  ├─ server.py       本机 HTTP/WebSocket 服务
 │  ├─ smartpick.py    主站、配方、取料判定和故障处理
 │  ├─ config.py       料盒、配方和故障配置
-│  ├─ protocol.py     CRC16、Modbus RTU 帧级工具\n│  ├─ rtu.py          虚拟总线和节点
+│  ├─ protocol.py     CRC16、Modbus RTU 帧级工具
+│  ├─ rtu.py          虚拟总线和节点
 │  ├─ acceptance.py   自动验收脚本
 │  ├─ index.html      页面入口
 │  ├─ app.js          五个交互页面
