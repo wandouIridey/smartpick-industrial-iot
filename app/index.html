@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SmartPick · 装配防错仿真</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script></head>
+<body>
+<aside>
+<div class="brand"><svg viewBox="0 0 40 42" width="36"><path fill="#5287ff" d="M2 10 20 0 38 10 20 20Z"/><path fill="#95bcff" d="M2 14 18 23V41L2 31Z"/><path fill="#2961ff" d="M22 23 38 14V31L22 41Z"/><path fill="#fff" d="M12 9 20 14 28 9 20 5Z"/></svg>SmartPick</div>
+<div class="section">工位控制</div><nav></nav>
+<div class="sidefoot"><div class="section">通信配置</div>
+<div class="wire">RS-485 <span>8N1</span></div>Modbus RTU · <span id="baud">—</span> bit/s
+<div class="sideclock"><i></i> 仿真时钟 <b id="clock">00:00:00</b></div></div>
+</aside>
+<main>
+<header><h1 id="heading">拣料工作台</h1><div class="meta"><span id="connect">正在连接</span><span id="online"></span><button data-do="reset" id="reset">重置仿真</button></div></header>
+<div id="offline" hidden>连接已断开，以下为上次快照。正在重新连接本地服务…</div>
+<div id="view"><p>正在读取六个节点…</p></div>
+</main>
+<div role="status" id="toast" hidden></div>
+<dialog><h2 id="question"></h2><p id="warning"></p><form method="dialog"><button value="no">返回</button><button value="yes" class="primary">确认</button></form></dialog>
+</body></html>
