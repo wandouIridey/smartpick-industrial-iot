@@ -74,7 +74,7 @@ smartpick_release/
 │  ├─ server.py       本机 HTTP/WebSocket 服务
 │  ├─ smartpick.py    主站、配方、取料判定和故障处理
 │  ├─ config.py       料盒、配方和故障配置
-│  ├─ rtu.py          CRC16、Modbus RTU 帧、虚拟总线和节点
+│  ├─ protocol.py     CRC16、Modbus RTU 帧级工具\n│  ├─ rtu.py          虚拟总线和节点
 │  ├─ acceptance.py   自动验收脚本
 │  ├─ index.html      页面入口
 │  ├─ app.js          五个交互页面
@@ -91,3 +91,4 @@ smartpick_release/
 项目模拟了 Modbus RTU 帧、CRC16、寄存器读写、重量换算、稳定判断、异常重试和故障状态。当前版本没有进行真实 RS-485 电气层测试、真实称重传感器标定或长期数据库部署。所有设备和数据均为软件仿真。
 
 本发布目录只包含系统代码、网页资源和仿真证据，不包含课程报告、规格文档或个人身份信息。
+

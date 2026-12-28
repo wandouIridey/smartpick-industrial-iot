@@ -2,29 +2,7 @@
 import struct
 from collections import deque
 from statistics import median
-
-BAUD = 19200
-TIMEOUT = 100
-READ, WRITE = 3, 6
-
-
-def crc16(data: bytes) -> int:
-    crc = 0xFFFF
-    for byte in data:
-        crc ^= byte
-        for _ in range(8):
-            crc = (crc >> 1) ^ (0xA001 if crc & 1 else 0)
-    return crc
-
-
-def frame(body):
-    return body + crc16(body).to_bytes(2, "little")
-
-
-def checked_body(packet):
-    if len(packet) < 4 or crc16(packet[:-2]) != int.from_bytes(packet[-2:], "little"):
-        raise ValueError("CRC 错误")
-    return packet[:-2]
+from protocol import BAUD, TIMEOUT, READ, WRITE, checked_body, crc16, frame
 
 
 class Node:
