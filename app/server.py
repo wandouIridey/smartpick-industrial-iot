@@ -140,7 +140,24 @@ class App:
 
 async def run(port, browser, baud):
     app = App(port, baud)
-    server = await asyncio.start_server(app.handle, "127.0.0.1", port, limit=8192)
+    switched_port = False
+    try:
+        server = await asyncio.start_server(app.handle, "127.0.0.1", port, limit=8192)
+    except OSError as ex:
+        # Windows reports WSAEADDRINUSE as winerror 10048.  Linux and macOS
+        # use errno 98 and 48 respectively.  A previous demo process is easy
+        # to leave running after closing the browser, so fall back to an OS-
+        # assigned free port instead of showing a traceback on double-click.
+        in_use = (getattr(ex, "winerror", None) == 10048
+                  or getattr(ex, "errno", None) in (48, 98, 10048))
+        if not in_use:
+            raise
+        server = await asyncio.start_server(app.handle, "127.0.0.1", 0, limit=8192)
+        switched_port = True
+    actual_port = server.sockets[0].getsockname()[1]
+    app.host = f"127.0.0.1:{actual_port}"
+    if switched_port:
+        print(f"端口 {port} 已被占用，已自动切换到 {actual_port}", flush=True)
     url = "http://" + app.host
     print(f"SmartPick 本地仿真  {url}   按 Ctrl+C 停止", flush=True)
     if browser:
